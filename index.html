@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Anniversary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #f7e8f0, #e8f4ff);
+      overflow-x: hidden;
+      color: #333;
+    }
+
+    .screen {
+      min-height: 100vh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .screen.active { display: flex; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    /* Opening */
+    .letter {
+      font-size: 100px;
+      cursor: pointer;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Logos */
+    .logos {
+      display: flex;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .logo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover { transform: scale(1.1); }
+
+    /* Main sections */
+    .sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 15px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover { transform: translateY(-8px); }
+
+    .card img {
+      width: 100%;
+      border-radius: 14px;
+    }
+
+    /* Hidden messages */
+    .hidden-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .hidden-card {
+      padding: 30px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.85);
+      cursor: pointer;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px 28px;
+      border-radius: 30px;
+      border: none;
+      background: #222;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    audio { display: none; }
+  </style>
+</head>
+<body>
+
+<audio id="bgm" src="the_metro_proposal.mp3" loop></audio>
+
+<!-- OPENING -->
+<section class="screen active" id="opening">
+  <h1>This isn’t a website.<br>It’s a journey.</h1>
+  <div class="letter" onclick="openLogos()">✦</div>
+  <p>Click the letter</p>
+</section>
+
+<!-- LOGOS -->
+<section class="screen" id="logos">
+  <h1>Choose where to begin</h1>
+  <div class="logos">
+    <div class="logo" onclick="openSections()">♡</div>
+    <div class="logo" onclick="openSections()">✧</div>
+    <div class="logo" onclick="openSections()">❀</div>
+  </div>
+</section>
+
+<!-- MAIN SECTIONS -->
+<section class="screen" id="sections">
+  <h1>Our Chapters</h1>
+  <div class="sections">
+    <div class="card" onclick="openHidden(1)"><img src="9a8edd43-d3ed-457b-ba5f-6d00f2776a2b.png"></div>
+    <div class="card" onclick="openHidden(2)"><img src="d323d741-fc49-47c4-abc4-36525cb092c2.png"></div>
+    <div class="card" onclick="openHidden(3)"><img src="073d5764-b4b1-4d08-b2e6-1ad18f4aff90.png"></div>
+  </div>
+</section>
+
+<!-- HIDDEN -->
+<section class="screen" id="hidden">
+  <h1>Tap gently</h1>
+  <div class="hidden-grid" id="hiddenGrid"></div>
+  <button onclick="restart()">Restart</button>
+</section>
+
+<script>
+  const bgm = document.getElementById('bgm');
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function openLogos() {
+    bgm.play();
+    show('logos');
+  }
+
+  function openSections() {
+    show('sections');
+  }
+
+  function openHidden(n) {
+    const grid = document.getElementById('hiddenGrid');
+    grid.innerHTML = '';
+    let img = '';
+    if (n === 1) img = '39974ddd-2072-4e9c-aac7-6d3750e07e5b.png';
+    if (n === 2) img = '35ba51c1-a384-4e9d-b2d3-f44dcf9a6511.png';
+    if (n === 3) img = '46854b9f-ed18-4862-b4d0-abf8a77d0eba.png';
+
+    for (let i = 0; i < 3; i++) {
+      const div = document.createElement('div');
+      div.className = 'hidden-card';
+      div.innerHTML = `<img src="${img}" style="width:100%; border-radius:12px;">`;
+      grid.appendChild(div);
+    }
+    show('hidden');
+  }
+
+  function restart() {
+    bgm.currentTime = 0;
+    show('opening');
+  }
+</script>
+
+</body>
+</html>
